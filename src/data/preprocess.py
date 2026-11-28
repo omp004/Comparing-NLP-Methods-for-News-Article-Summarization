@@ -90,3 +90,33 @@ validation.to_json("data/processed/validation.jsonl")
 test.to_json("data/processed/test.jsonl")
 
 print("\nData processing complete. Check data/processed for the processed files.")
+
+def print_stats(name, data):
+    """
+    Print summary statistics for one split: average article and highlight
+    lengths (in words and sentences), compression ratio, shortest/longest
+    article, and how many articles have fewer than 3 sentences.
+    """
+    article_words = [len(a.split()) for a in data["article"]]
+    article_sents = [len(s) for s in data["sentences"]]
+    highlight_words = [len(h.split()) for h in data["highlights"]]
+    highlight_sents = [len(h.split("\n")) for h in data["highlights"]]
+    short_articles = sum(1 for n in article_sents if n < 3)
+
+    avg_article_words = sum(article_words) / len(article_words)
+    avg_highlight_words = sum(highlight_words) / len(highlight_words)
+
+    print(f"\n--- {name} ---")
+    print("Number of articles:", len(article_words))
+    print("Avg article length (words):", round(avg_article_words, 1))
+    print("Avg article length (sentences):", round(sum(article_sents) / len(article_sents), 1))
+    print("Avg highlight length (words):", round(avg_highlight_words, 1))
+    print("Avg highlight length (sentences):", round(sum(highlight_sents) / len(highlight_sents), 1))
+    print("Compression ratio (article / highlight):", round(avg_article_words / avg_highlight_words, 1))
+    print("Shortest / longest article (words):", min(article_words), "/", max(article_words))
+    print("Articles with fewer than 3 sentences:", short_articles)
+
+
+print_stats("TRAIN", train)
+print_stats("VALIDATION", validation)
+print_stats("TEST", test)
