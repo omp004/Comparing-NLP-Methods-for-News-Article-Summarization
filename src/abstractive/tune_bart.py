@@ -18,7 +18,6 @@ Usage (from the repo root):
 import argparse
 import csv
 import os
-import time
 
 from rouge_score import rouge_scorer
 

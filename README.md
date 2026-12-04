@@ -42,6 +42,23 @@ Running TextRank:
 ```bash
 python -m src.extractive.text_rank
 ```
+
+Running BART (abstractive, `facebook/bart-large-cnn`):
+```bash
+python -m src.abstractive.bart --split test                    # full test run, writes data/bart/test.jsonl
+python -m src.abstractive.bart --split validation --limit 20   # quick check
+python -m src.abstractive.tune_bart --limit 200                # generation-parameter tuning on validation
+```
+- Uses CUDA, Apple MPS, or CPU automatically. Output is saved per batch, so rerunning the same command resumes.
+- Writes `{"id", "bart", "highlight", ...}` per article, which the shared evaluation scores with the key `"bart"`.
+- Runtime stats go to `results/bart_runtime_<split>.json`, and tuning results to `results/bart_tuning.csv`.
+- Tuning on 200 validation articles: all 7 decoding configs scored within 0.007 mean ROUGE of each other,
+  while runtime ranged from 0.43 s/article (greedy) to 2.29 s/article (6 beams) on a T4.
+- BART-large runs at ~8–10 s/article on an Apple M1, so our BART results were generated on Colab (T4 GPU):
+  see `notebooks/bart_colab.ipynb`.
+- On macOS 14, use `torch==2.9.1` (pinned in `requirements.txt`). Newer builds crash on MPS with an `NSException`.
+
+
 ## Results
 
 TBD
