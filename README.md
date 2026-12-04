@@ -69,6 +69,11 @@ python -m src.analysis.error_analysis
 - Exports a fixed 30-article sample (seed 42) for manual factual-consistency annotation: read
   `results/error_analysis/annotation_articles.md` and fill in `results/error_analysis/annotation_sheet.csv`.
 
+After filling in the annotation sheet, summarize it into the factual-consistency table:
+```bash
+python -m src.analysis.summarize_annotations
+```
+
 ## Results
 
 ROUGE F1 on the 2,000-article test subset:
