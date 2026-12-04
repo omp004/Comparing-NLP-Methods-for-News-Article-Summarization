@@ -1,0 +1,21 @@
+{
+  "method": "bart",
+  "model": "facebook/bart-large-cnn",
+  "n_articles": 2000,
+  "device": "cuda",
+  "batch_size": 8,
+  "gen_kwargs": {
+    "num_beams": 4,
+    "max_length": 142,
+    "min_length": 56,
+    "length_penalty": 2.0,
+    "no_repeat_ngram_size": 3,
+    "early_stopping": true
+  },
+  "model_load_seconds": 5.37,
+  "total_generation_seconds": 3091.14,
+  "seconds_per_article": 1.546,
+  "n_truncated": 567,
+  "avg_input_tokens": 846.7,
+  "avg_summary_words": 63.4
+}

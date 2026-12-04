@@ -57,6 +57,8 @@ python -m src.abstractive.tune_bart --limit 200                # generation-para
 - BART-large runs at ~8–10 s/article on an Apple M1, so our BART results were generated on Colab (T4 GPU):
   see `notebooks/bart_colab.ipynb`.
 - On macOS 14, use `torch==2.9.1` (pinned in `requirements.txt`). Newer builds crash on MPS with an `NSException`.
+- BART's test summaries are committed at `data/bart/test.jsonl` (2,000 rows, same order as `data/processed/test.jsonl`),
+  so the team can evaluate and analyze them without regenerating them (~50 min on a T4 GPU).
 
 
 ## Results
