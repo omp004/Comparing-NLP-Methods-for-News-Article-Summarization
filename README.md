@@ -60,10 +60,27 @@ python -m src.abstractive.tune_bart --limit 200                # generation-para
 - BART's test summaries are committed at `data/bart/test.jsonl` (2,000 rows, same order as `data/processed/test.jsonl`),
   so the team can evaluate and analyze them without regenerating them (~50 min on a T4 GPU).
 
+Error analysis (all three methods, test split; needs the Lead-3 and TextRank outputs):
+```bash
+python -m src.analysis.error_analysis
+```
+- Automatic proxies for factual errors (numbers and names in a summary that never appear in the article),
+  summary novelty, and ROUGE-L split by whether BART truncated the article.
+- Exports a fixed 30-article sample (seed 42) for manual factual-consistency annotation: read
+  `results/error_analysis/annotation_articles.md` and fill in `results/error_analysis/annotation_sheet.csv`.
 
 ## Results
 
-TBD
+ROUGE F1 on the 2,000-article test subset:
+
+| Method   | ROUGE-1 | ROUGE-2 | ROUGE-L |
+|----------|---------|---------|---------|
+| Lead-3   | 0.4037  | 0.1774  | 0.2506  |
+| TextRank | 0.3111  | 0.1285  | 0.1988  |
+| BART     | 0.4445  | 0.2139  | 0.3100  |
+
+BART (default bart-large-cnn decoding) ran at 1.55 s/article on a T4 GPU. 567 of 2,000 articles exceeded its
+1,024-token input limit and were truncated. Error analysis outputs are in `results/error_analysis/`.
 
 ## Tools
 Python, Hugging Face datasets and transformers, PyTorch, scikit-learn, NetworkX-learn
