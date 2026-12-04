@@ -1,0 +1,4 @@
+method,n_articles,pct_with_unsupported_number,pct_with_unsupported_name,avg_novel_bigram_pct,avg_summary_words
+lead3,2000,0.0,0.0,0.0,78.8
+text_rank,2000,0.0,0.0,1.27,148.8
+bart,2000,0.9,5.95,11.23,63.4
