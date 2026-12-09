@@ -1,0 +1,4 @@
+method,n_summaries,pct_wrong_name,pct_wrong_number,pct_wrong_event,pct_unsupported_claim,pct_any_error
+lead3,30,0.0,0.0,0.0,0.0,0.0
+text_rank,30,0.0,0.0,0.0,0.0,0.0
+bart,30,3.3,3.3,0.0,3.3,10.0

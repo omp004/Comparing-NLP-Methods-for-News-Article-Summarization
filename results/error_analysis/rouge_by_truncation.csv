@@ -1,0 +1,3 @@
+group,n_articles,lead3_rougeL,text_rank_rougeL,bart_rougeL
+truncated,567,0.2244,0.165,0.2828
+not_truncated,1433,0.261,0.2123,0.3208

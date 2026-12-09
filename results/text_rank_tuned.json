@@ -1,0 +1,41 @@
+{
+  "best_config": {
+    "top_k": 2,
+    "max_words": null,
+    "stop_words": "english",
+    "sim_threshold": 0.0,
+    "dedup_threshold": 0.5
+  },
+  "validation": {
+    "original": {
+      "rouge1": 0.3192,
+      "rouge2": 0.1337,
+      "rougeL": 0.2034,
+      "rouge_mean": 0.2187,
+      "avg_words": 150.8
+    },
+    "tuned": {
+      "rouge1": 0.3568,
+      "rouge2": 0.1464,
+      "rougeL": 0.2286,
+      "rouge_mean": 0.2439,
+      "avg_words": 102.4
+    }
+  },
+  "test": {
+    "original": {
+      "rouge1": 0.3111,
+      "rouge2": 0.1285,
+      "rougeL": 0.1988,
+      "rouge_mean": 0.2128,
+      "avg_words": 148.8
+    },
+    "tuned": {
+      "rouge1": 0.3478,
+      "rouge2": 0.1397,
+      "rougeL": 0.2225,
+      "rouge_mean": 0.2366,
+      "avg_words": 101.2
+    }
+  }
+}

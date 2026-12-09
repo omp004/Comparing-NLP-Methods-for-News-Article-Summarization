@@ -219,5 +219,9 @@ __marimo__/
 # Streamlit
 .streamlit/secrets.toml
 
-/data/
+# Ignore generated data, except BART's test summaries (too costly to regenerate: ~50 min on a GPU)
+/data/*
+!/data/bart/
+/data/bart/*
+!/data/bart/test.jsonl
 .DS_Store
