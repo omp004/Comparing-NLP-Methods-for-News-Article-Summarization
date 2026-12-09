@@ -1,5 +1,8 @@
 import json
+import csv
+import os
 from rouge_score import rouge_scorer
+
 
 def loadSummaries(filePath):
     summaries = []
@@ -9,6 +12,7 @@ def loadSummaries(filePath):
             summaries.append(json.loads(line))
 
     return summaries
+
 
 def evaluateSummaries(summaries, summaryKey):
     scorer = rouge_scorer.RougeScorer(
@@ -21,7 +25,9 @@ def evaluateSummaries(summaries, summaryKey):
     rougeL = 0
 
     for summary in summaries:
-        scores = scorer.score(summary["highlight"], summary[summaryKey])
+        scores = scorer.score(
+            summary["highlight"], summary[summaryKey]
+        )
 
         rouge1 += scores["rouge1"].fmeasure
         rouge2 += scores["rouge2"].fmeasure
@@ -31,12 +37,37 @@ def evaluateSummaries(summaries, summaryKey):
 
     return rouge1 / total, rouge2 / total, rougeL / total
 
+
+def saveResults(results):
+    os.makedirs("results", exist_ok=True)
+
+    with open("results/rouge_scores.csv", "w", newline="") as file:
+        writer = csv.writer(file)
+        writer.writerow(["Method", "ROUGE-1", "ROUGE-2", "ROUGE-L"])
+        writer.writerows(results)
+
+
 if __name__ == "__main__":
-    lead3Summaries = loadSummaries("data/lead3/test.jsonl")
-    textRankSummaries = loadSummaries("data/text_rank/test.jsonl")
+    results = []
 
-    lead3Scores = evaluateSummaries(lead3Summaries, "lead3")
-    textRankScores = evaluateSummaries(textRankSummaries, "text_rank")
+    methods = [
+        ("Lead-3", "data/lead3/test.jsonl", "lead3"),
+        ("TextRank", "data/text_rank/test.jsonl", "text_rank"),
+        ("BART", "data/bart/test.jsonl", "bart")
+    ]
 
-    print("Lead-3 ROUGE Scores:", lead3Scores)
-    print("TextRank ROUGE Scores:", textRankScores)
+    for method, filePath, summaryKey in methods:
+        if not os.path.exists(filePath):
+            print(method, "summaries not available yet.")
+            continue
+
+        summaries = loadSummaries(filePath)
+        scores = evaluateSummaries(summaries, summaryKey)
+
+        print(method, "ROUGE Scores:", scores)
+
+        results.append([method, *scores])
+
+    saveResults(results)
+
+    print("Results saved to results/rouge_scores.csv")

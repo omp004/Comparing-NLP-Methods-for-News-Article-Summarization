@@ -1,0 +1,3 @@
+Method,Articles,Total Runtime (s),Runtime per Article (s),Hardware
+Lead-3,2000,0.0006887500640004873,3.443750320002437e-07,arm64 CPU
+TextRank,2000,2.9791763331741095,0.0014895881665870547,arm64 CPU
