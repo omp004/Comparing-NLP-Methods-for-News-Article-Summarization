@@ -5,3 +5,5 @@ scikit-learn
 networkx
 nltk
 rouge-score
+pandas
+matplotlib

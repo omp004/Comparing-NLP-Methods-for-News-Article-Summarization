@@ -7,7 +7,7 @@ from rouge_score import rouge_scorer
 def loadSummaries(filePath):
     summaries = []
 
-    with open(filePath, "r") as file:
+    with open(filePath, "r", encoding="utf-8") as file:
         for line in file:
             summaries.append(json.loads(line))
 
@@ -53,17 +53,28 @@ if __name__ == "__main__":
     methods = [
         ("Lead-3", "data/lead3/test.jsonl", "lead3"),
         ("TextRank", "data/text_rank/test.jsonl", "text_rank"),
+        ("Tuned TextRank", "data/text_rank/test_tuned.jsonl", "text_rank"),
         ("BART", "data/bart/test.jsonl", "bart")
     ]
 
+    testArticles = loadSummaries("data/processed/test.jsonl")
+    references = [article["highlights"] for article in testArticles]
+
     for method, filePath, summaryKey in methods:
         if not os.path.exists(filePath):
-            print(method, "summaries not available yet.")
-            continue
+            raise FileNotFoundError(filePath)
 
         summaries = loadSummaries(filePath)
+
+        if len(summaries) != len(references):
+            raise ValueError(method + ": incorrect number of summaries")
+
+        if [row["highlight"] for row in summaries] != references:
+            raise ValueError(method + ": references do not match")
+
         scores = evaluateSummaries(summaries, summaryKey)
 
+        print(method, "Articles:", len(summaries))
         print(method, "ROUGE Scores:", scores)
 
         results.append([method, *scores])
