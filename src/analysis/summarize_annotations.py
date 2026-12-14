@@ -9,8 +9,8 @@ Optionally, pass a second annotator's copy of the sheet (same rows) to report ho
 two annotators agree, per error type (raw agreement and Cohen's kappa).
 
 Outputs (results/error_analysis/):
-    factual_consistency.csv   one row per method: % of summaries with each error type
-    factual_consistency.md    the same table in markdown, plus every annotator note
+    factual_consistency.csv: one row per method: % of summaries with each error type
+    factual_consistency.md: the same table in markdown, plus every annotator note
 
 Usage (from the repo root):
     python -m src.analysis.summarize_annotations

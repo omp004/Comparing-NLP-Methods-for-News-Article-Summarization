@@ -1,19 +1,19 @@
 """
 Grid search on the validation split over:
-  top_k            number of sentences in the summary (2, 3, 4)
-  max_words        caption filter: drop "sentences" longer than this (off, 60, 40)
-  stop_words       ignore English stop words in TF-IDF (off, on)
-  sim_threshold    drop graph edges with cosine similarity below this (0.0, 0.1)
-  dedup_threshold  skip near-duplicate sentences (off, 0.5)
+  top_k: number of sentences in the summary (2, 3, 4)
+  max_words: caption filter: drop "sentences" longer than this (off, 60, 40)
+  stop_words: ignore English stop words in TF-IDF (off, on)
+  sim_threshold: drop graph edges with cosine similarity below this (0.0, 0.1)
+  dedup_threshold: skip near-duplicate sentences (off, 0.5)
 
 The best config by mean ROUGE-1/2/L F1 on validation is then run once on the test split
 and compared with the original TextRank (top_k=3, no filters). The test set is only used
 for that final comparison.
 
 Outputs:
-    results/text_rank_experiments.csv   validation ROUGE for every config
-    results/text_rank_tuned.json        best config, validation + test ROUGE vs. original
-    data/text_rank/test_tuned.jsonl     tuned TextRank test summaries ({"text_rank", "highlight"})
+    results/text_rank_experiments.csv: validation ROUGE for every config
+    results/text_rank_tuned.json: best config, validation + test ROUGE vs. original
+    data/text_rank/test_tuned.jsonl: tuned TextRank test summaries ({"text_rank", "highlight"})
 """
 
 import csv

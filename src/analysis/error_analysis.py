@@ -13,12 +13,12 @@ Manual check: a fixed random sample of articles is exported with all three summa
 and blank columns for annotating factual errors (wrong name, number, event, unsupported claim).
 
 Outputs (results/error_analysis/):
-    auto_metrics.csv          one row per method: error-proxy rates, novelty, length
-    rouge_by_truncation.csv   ROUGE-L per method for truncated vs non-truncated articles
-    flagged_bart.csv          every BART summary with an unsupported number or name
-    annotation_sheet.csv      sample x method rows with blank annotation columns
-    annotation_articles.md    the same sample, readable side by side
-    examples.md               articles where BART beats / loses to Lead-3 the most (ROUGE-L)
+    auto_metrics.csv: one row per method: error-proxy rates, novelty, length
+    rouge_by_truncation.csv: ROUGE-L per method for truncated vs non-truncated articles
+    flagged_bart.csv: every BART summary with an unsupported number or name
+    annotation_sheet.csv: sample x method rows with blank annotation columns
+    annotation_articles.md: the same sample, readable side by side
+    examples.md: articles where BART beats / loses to Lead-3 the most (ROUGE-L)
 
 Usage (from the repo root):
     python -m src.analysis.error_analysis
