@@ -37,10 +37,10 @@ def text_rank(ex, top_k=3, sim_threshold=0.0, stop_words=None, max_words=None,
 
     The defaults reproduce the original implementation. The other options are used by
     text_rank_experiments.py:
-      sim_threshold    drop edges with similarity below this value
-      stop_words       "english" to ignore stop words in TF-IDF
-      max_words        caption filter (see clean_sentences)
-      dedup_threshold  skip a sentence if its similarity to an already chosen one is above this
+      sim_threshold:  drop edges with similarity below this value
+      stop_words: "english" to ignore stop words in TF-IDF
+      max_words: caption filter (see clean_sentences)
+      dedup_threshold: skip a sentence if its similarity to an already chosen one is above this
     '''
     sentences = ex["sentences"]
     idx = clean_sentences(sentences, max_words) if max_words else list(range(len(sentences)))

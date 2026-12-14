@@ -8,8 +8,8 @@ seconds per article, and average summary length. The test split is never used he
 so picking the best config does not leak test information.
 
 Outputs:
-    <out-dir>/<config>.jsonl      summaries per config (resumable)
-    <results-dir>/bart_tuning.csv one row per config
+    <out-dir>/<config>.jsonl: summaries per config (resumable)
+    <results-dir>/bart_tuning.csv: one row per config
 
 Usage (from the repo root):
     python -m src.abstractive.tune_bart --limit 200 --batch-size 16
@@ -26,13 +26,13 @@ from src.helpers.file_io import load_jsonl
 
 # Each config only lists what it changes from DEFAULT_GEN_KWARGS
 CONFIGS = {
-    "default":        {},                                        # beams=4, lp=2.0, 56-142 tokens
-    "greedy":         {"num_beams": 1},                          # fastest decoding
-    "beams2":         {"num_beams": 2},
-    "beams6":         {"num_beams": 6},
-    "lp1.0":          {"length_penalty": 1.0},                   # less push toward long outputs
-    "short":          {"min_length": 30, "max_length": 100},     # closer to reference length
-    "short_lp1.0":    {"min_length": 30, "max_length": 100, "length_penalty": 1.0},
+    "default": {}, # beams=4, lp=2.0, 56-142 tokens
+    "greedy": {"num_beams": 1}, # fastest decoding
+    "beams2": {"num_beams": 2},
+    "beams6": {"num_beams": 6},
+    "lp1.0": {"length_penalty": 1.0}, # less push toward long outputs
+    "short": {"min_length": 30, "max_length": 100}, # closer to reference length
+    "short_lp1.0": {"min_length": 30, "max_length": 100, "length_penalty": 1.0},
 }
 
 
