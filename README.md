@@ -52,6 +52,8 @@ The shared evaluation pipeline also verifies that every method produces the expe
 
 ## Setup
 
+Requires Python 3.10 or newer
+
 ```bash
 git clone https://github.com/omp004/Comparing-NLP-Methods-for-News-Article-Summarization.git
 cd Comparing-NLP-Methods-for-News-Article-Summarization
