@@ -1,9 +1,22 @@
+"""
+Our shared evaluation pipeline: Computes ROUGE-1, ROUGE-2, and ROUGE-L F1 scores for every summarization method on
+the same 2,000-article test set.
+
+Run from the repo root (after generating all summaries):
+    python -m src.evaluation
+
+Output:
+    results/rouge_scores.csv
+"""
+
 import json
 import csv
 import os
 from rouge_score import rouge_scorer
 
-
+"""
+Load a .jsonl file and return its rows as a list of dictionaries (one dictionary per article).
+"""
 def loadSummaries(filePath):
     summaries = []
 
@@ -13,7 +26,11 @@ def loadSummaries(filePath):
 
     return summaries
 
-
+"""
+Score each generated summary against its reference highlight and return the mean ROUGE-1, ROUGE-2, and ROUGE-L F1 scores.
+summaryKey is the field holding the generated summary (e.g. "lead3", "bart").
+Stemming is enabled so words like "running" and "run" count as a match.
+"""
 def evaluateSummaries(summaries, summaryKey):
     scorer = rouge_scorer.RougeScorer(
         ["rouge1", "rouge2", "rougeL"],
@@ -37,7 +54,9 @@ def evaluateSummaries(summaries, summaryKey):
 
     return rouge1 / total, rouge2 / total, rougeL / total
 
-
+"""
+Save the ROUGE scores for all methods to results/rouge_scores.csv (one row per method).
+"""
 def saveResults(results):
     os.makedirs("results", exist_ok=True)
 
@@ -49,7 +68,7 @@ def saveResults(results):
 
 if __name__ == "__main__":
     results = []
-
+# each method: (display name, summary file, field holding the summary) 
     methods = [
         ("Lead-3", "data/lead3/test.jsonl", "lead3"),
         ("TextRank", "data/text_rank/test.jsonl", "text_rank"),
